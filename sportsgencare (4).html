@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sportsgencare | Elite Sports Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8860A;--gold-light:#F5A623;--gold-dim:rgba(200,134,10,0.12);--gold-border:rgba(200,134,10,0.35);
+  --cream:#FDFAF4;--cream-2:#F7F2E8;--cream-3:#EFE8D8;--sand:#E0D5C0;
+  --brown:#5C3D11;--brown-mid:#8B5E2A;--text:#2C1A06;--text-muted:#7A6040;--accent:#C0392B;--white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;cursor:none;}
+
+.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .15s ease;}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--gold-border);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all .25s ease;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(253,250,244,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--sand);box-shadow:0 2px 20px rgba(90,50,10,0.06);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:52px;height:52px;}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1;}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.06em;color:var(--brown);}
+.logo-text span{color:var(--gold);}
+.logo-tagline{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-top:1px;}
+.nav-links{display:flex;gap:1.75rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:.82rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold)!important;color:white!important;padding:.45rem 1.25rem!important;border-radius:3px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 3rem;background:linear-gradient(135deg,#FDFAF4 0%,#F2E8D0 55%,#EAD9B8 100%);}
+.hero-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(200,134,10,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(200,134,10,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 80% at 60% 50%,black 10%,transparent 75%);}
+.hero-sun{position:absolute;right:-80px;top:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,166,35,.18) 0%,rgba(200,134,10,.06) 50%,transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-content{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-top:5rem;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);border:1px solid var(--gold-border);padding:.3rem .9rem;border-radius:20px;margin-bottom:1.5rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,6vw,6rem);line-height:.95;letter-spacing:.03em;color:var(--brown);margin-bottom:.6rem;}
+.hero-title .highlight{color:var(--gold);}
+.hero-title .differently{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(2.8rem,5.5vw,5.2rem);color:var(--brown-mid);letter-spacing:-.01em;-webkit-text-stroke:0px;}
+.hero-desc{font-size:1rem;line-height:1.75;color:var(--text-muted);max-width:460px;margin-bottom:2.5rem;font-weight:300;}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:white;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;padding:.85rem 2rem;border-radius:3px;text-decoration:none;letter-spacing:.04em;transition:all .2s;border:none;cursor:none;box-shadow:0 4px 18px rgba(200,134,10,.3);}
+.btn-primary:hover{background:var(--brown);transform:translateY(-2px);box-shadow:0 8px 24px rgba(90,50,10,.2);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--brown);font-size:.88rem;font-weight:400;padding:.85rem 1.5rem;border-radius:3px;text-decoration:none;border:1.5px solid var(--sand);transition:all .2s;cursor:none;}
+.btn-ghost:hover{border-color:var(--gold-border);color:var(--gold);background:var(--gold-dim);}
+
+/* HERO VISUAL */
+.hero-visual{display:flex;align-items:center;justify-content:center;position:relative;height:500px;}
+.sport-ring{position:relative;width:340px;height:340px;}
+.orbit{position:absolute;border-radius:50%;border:1.5px dashed rgba(200,134,10,.25);top:50%;left:50%;transform:translate(-50%,-50%);}
+.orbit-1{width:100%;height:100%;}
+.orbit-2{width:68%;height:68%;border-color:rgba(200,134,10,.15);}
+.sport-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;background:white;border-radius:50%;border:2px solid var(--gold-border);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(200,134,10,.2);z-index:2;}
+.sport-center svg{width:80px;height:80px;}
+.sport-badge{position:absolute;top:50%;left:50%;width:64px;height:64px;background:white;border-radius:50%;border:1.5px solid var(--sand);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,50,10,.12);z-index:2;}
+.sport-badge svg{width:30px;height:30px;}
+.sb-1{transform:translate(-50%,-50%) translate(0px,-155px);}
+.sb-2{transform:translate(-50%,-50%) translate(145px,-40px);}
+.sb-3{transform:translate(-50%,-50%) translate(90px,130px);}
+.sb-4{transform:translate(-50%,-50%) translate(-140px,80px);}
+.sport-label{position:absolute;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+.stat-pill{position:absolute;background:white;border:1px solid var(--sand);border-radius:40px;padding:.45rem .9rem;box-shadow:0 4px 12px rgba(90,50,10,.08);font-size:.72rem;display:flex;align-items:center;gap:8px;}
+.stat-pill .n{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);line-height:1;}
+.stat-pill .l{color:var(--text-muted);font-size:.68rem;line-height:1.3;}
+.sp-1{top:12%;left:-8%;}
+.sp-2{bottom:15%;right:-5%;}
+
+/* PHOROPTER SECTION */
+.phoropter-section{background:var(--cream-2);padding:4rem 3rem;position:relative;overflow:hidden;}
+.phoropter-wrap{max-width:1200px;margin:2rem auto 0;position:relative;}
+.phoropter-img-container{width:100%;border-radius:12px;overflow:hidden;position:relative;background:var(--brown);box-shadow:0 16px 64px rgba(44,26,6,.18);}
+.phoropter-img{width:100%;height:480px;object-fit:cover;object-position:center 30%;display:block;filter:sepia(18%) contrast(1.05) brightness(0.97);}
+.phoropter-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(44,26,6,0.08) 0%,rgba(44,26,6,0.45) 100%),linear-gradient(to right,rgba(200,134,10,0.06) 0%,transparent 60%);}
+.phoropter-badge{position:absolute;background:rgba(253,250,244,0.95);backdrop-filter:blur(12px);border:1.5px solid var(--gold-border);border-radius:10px;padding:.75rem 1.1rem;box-shadow:0 8px 24px rgba(44,26,6,.15);}
+.phoropter-badge-left{top:2rem;left:2rem;}
+.phoropter-badge-right{top:2rem;right:2rem;}
+.pb-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1;}
+.pb-lbl{font-size:.65rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;line-height:1.4;margin-top:.15rem;}
+.phoropter-caption{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.75rem;font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.12em;text-transform:uppercase;text-align:center;}
+
+/* DOMAIN BANNER */
+.domain-banner{background:var(--gold);padding:1.25rem 3rem;text-align:center;}
+.domain-url{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:.12em;color:white;}
+.domain-sub{font-size:.75rem;color:rgba(255,255,255,.75);margin-top:.15rem;letter-spacing:.1em;text-transform:uppercase;}
+
+/* SECTION COMMON */
+section{padding:6rem 3rem;}
+.container{max-width:1200px;margin:0 auto;}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500;}
+.section-label::before{content:'';display:block;width:20px;height:2px;background:var(--gold);}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,4vw,3.8rem);letter-spacing:.03em;line-height:1;color:var(--brown);margin-bottom:1rem;}
+
+/* SERVICES */
+.services{background:var(--cream-2);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.service-card{background:white;border:1px solid var(--sand);border-radius:8px;padding:2rem 1.75rem;position:relative;overflow:hidden;transition:all .3s;cursor:pointer;}
+.service-card:hover{box-shadow:0 8px 32px rgba(90,50,10,.1);transform:translateY(-3px);border-color:var(--gold-border);}
+.service-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);transform:scaleY(0);transition:transform .3s;transform-origin:top;}
+.service-card:hover::after{transform:scaleY(1);}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(200,134,10,.12);line-height:1;margin-bottom:.25rem;}
+.service-icon{width:46px;height:46px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;}
+.service-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+.service-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em;color:var(--brown);margin-bottom:.6rem;}
+.service-card p{font-size:.87rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+.service-card .open-hint{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;font-size:.75rem;color:var(--gold);font-weight:500;letter-spacing:.05em;}
+
+/* WHY SPORTS VISION MATTERS */
+.why{background:white;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem;}
+.why-stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;}
+.why-stat{background:linear-gradient(135deg,#FDF6E8,#F0E4C8);border:1px solid var(--gold-border);border-radius:8px;padding:1.25rem;text-align:center;}
+.why-stat .big{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);line-height:1;}
+.why-stat .lbl{font-size:.75rem;color:var(--text-muted);font-weight:400;margin-top:.2rem;line-height:1.4;}
+.why-points{list-style:none;}
+.why-points li{display:flex;gap:.75rem;align-items:flex-start;padding:.9rem 0;border-bottom:1px solid var(--cream-3);}
+.why-points li:last-child{border-bottom:none;}
+.why-points .icon{width:32px;height:32px;min-width:32px;background:var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.why-points .icon svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2.5;}
+.why-points h4{font-size:.9rem;font-weight:500;color:var(--brown);margin-bottom:.15rem;}
+.why-points p{font-size:.82rem;color:var(--text-muted);line-height:1.6;font-weight:300;}
+.why-right-card{background:linear-gradient(135deg,#FDF6E8,#F5E8C8);border:1px solid var(--gold-border);border-radius:12px;padding:2rem;position:relative;overflow:hidden;}
+.why-right-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--brown);margin-bottom:1rem;letter-spacing:.04em;}
+.why-sport-row{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;border-bottom:1px solid rgba(200,134,10,.12);}
+.why-sport-row:last-child{border-bottom:none;}
+.why-sport-row .sport-name{font-size:.82rem;font-weight:500;color:var(--brown);min-width:90px;}
+.why-sport-row .bar-wrap{flex:1;background:rgba(200,134,10,.1);border-radius:10px;height:8px;overflow:hidden;}
+.why-sport-row .bar{height:100%;background:var(--gold);border-radius:10px;transition:width .8s ease;}
+.why-sport-row .pct{font-size:.75rem;color:var(--gold);font-weight:500;min-width:36px;text-align:right;}
+
+/* REGISTER */
+.register-section{background:var(--cream-3);padding:5rem 3rem;text-align:center;}
+.register-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,4rem);color:var(--brown);margin-bottom:.75rem;letter-spacing:.03em;}
+.register-section p{color:var(--text-muted);font-size:.95rem;font-weight:300;margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.testi-card{background:var(--cream-2);border:1px solid var(--sand);border-radius:8px;padding:1.75rem;position:relative;transition:all .3s;}
+.testi-card:hover{box-shadow:0 6px 24px rgba(90,50,10,.08);border-color:var(--gold-border);}
+.testi-card::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--gold);opacity:.2;position:absolute;top:.5rem;left:1.25rem;line-height:1;}
+.testi-text{font-size:.87rem;color:var(--text-muted);line-height:1.7;font-weight:300;margin-bottom:1.25rem;margin-top:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-dim);border:1.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:500;color:var(--gold);}
+.testi-name{font-size:.85rem;font-weight:500;color:var(--brown);}
+.testi-role{font-size:.73rem;color:var(--text-muted);}
+.stars{color:var(--gold);font-size:.8rem;margin-bottom:.25rem;}
+
+/* CTA / FOOTER */
+.cta-section{text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#3D2000 0%,#5C3D11 50%,#7A5020 100%);padding:5rem 3rem;}
+.cta-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,4.5vw,4.5rem);letter-spacing:.04em;line-height:1;color:white;margin-bottom:1rem;}
+.cta-section h2 .gold{color:var(--gold-light);}
+.cta-section>p{color:rgba(255,255,255,.6);font-size:.95rem;font-weight:300;margin-bottom:2rem;}
+.initiative{text-align:center;padding:1.5rem 3rem;background:var(--brown);color:rgba(255,255,255,.55);font-size:.82rem;font-weight:300;letter-spacing:.05em;}
+.initiative strong{color:var(--gold-light);font-weight:500;}
+footer{background:var(--brown);padding:3rem;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo-text{color:rgba(255,255,255,.9);}
+.footer-brand .logo-text span{color:var(--gold-light);}
+.footer-brand p{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300;margin-top:1rem;max-width:280px;}
+footer h5{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1rem;}
+footer ul{list-style:none;}
+footer ul li{margin-bottom:.5rem;}
+footer ul a{text-decoration:none;color:rgba(255,255,255,.65);font-size:.83rem;font-weight:300;transition:color .2s;}
+footer ul a:hover{color:var(--gold-light);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-domain{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:var(--gold-light);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:all .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(44,26,6,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--cream);border-radius:12px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(44,26,6,.25);position:relative;}
+.modal-header{background:linear-gradient(135deg,#5C3D11,#8B5E2A);padding:1.75rem 2rem;border-radius:12px 12px 0 0;color:white;}
+.modal-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:.2rem;}
+.modal-header p{font-size:.83rem;opacity:.7;font-weight:300;}
+.modal-close{position:absolute;top:1.25rem;right:1.5rem;background:rgba(255,255,255,.15);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:rgba(255,255,255,.25);}
+.modal-body{padding:2rem;}
+.form-step{display:none;}
+.form-step.active{display:block;}
+.step-indicator{display:flex;gap:.5rem;margin-bottom:2rem;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:all .3s;}
+.step-dot.active{background:var(--gold);width:24px;border-radius:4px;}
+.step-dot.done{background:var(--brown-mid);}
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-size:.78rem;font-weight:500;color:var(--brown);margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--sand);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:white;transition:border-color .2s;cursor:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.sport-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem;}
+.sport-chip{padding:.4rem .9rem;border:1.5px solid var(--sand);border-radius:20px;font-size:.78rem;color:var(--text-muted);cursor:pointer;transition:all .2s;user-select:none;}
+.sport-chip:hover{border-color:var(--gold-border);color:var(--gold);}
+.sport-chip.selected{background:var(--gold);border-color:var(--gold);color:white;}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--cream-3);}
+.btn-form-next{background:var(--gold);color:white;border:none;padding:.7rem 1.75rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.88rem;cursor:pointer;transition:all .2s;}
+.btn-form-next:hover{background:var(--brown);}
+.btn-form-back{background:none;border:1.5px solid var(--sand);color:var(--text-muted);padding:.7rem 1.25rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all .2s;}
+.btn-form-back:hover{border-color:var(--gold-border);color:var(--gold);}
+.dynamic-fields{background:var(--cream-2);border:1px solid var(--gold-border);border-radius:8px;padding:1.25rem;margin-top:1rem;}
+.dynamic-fields h4{font-size:.82rem;font-weight:500;color:var(--gold);margin-bottom:1rem;letter-spacing:.06em;text-transform:uppercase;}
+.checkbox-row{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;}
+.checkbox-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;}
+.checkbox-row label{font-size:.84rem;color:var(--text-muted);cursor:pointer;}
+
+/* ===== SERVICE MODALS ===== */
+.svc-modal-box{max-width:760px;}
+.svc-section{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--cream-3);}
+.svc-section:last-child{border-bottom:none;margin-bottom:0;}
+.svc-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--brown);letter-spacing:.05em;margin-bottom:1rem;}
+.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.symptom-chip{padding:.5rem .75rem;border:1.5px solid var(--sand);border-radius:6px;font-size:.78rem;color:var(--text-muted);cursor:pointer;transition:all .2s;text-align:center;user-select:none;}
+.symptom-chip:hover{border-color:var(--gold-border);color:var(--gold);background:var(--gold-dim);}
+.symptom-chip.sel{background:var(--gold);border-color:var(--gold);color:white;}
+.suggestion-box{background:linear-gradient(135deg,#FDF6E8,#F5E8C8);border:1px solid var(--gold-border);border-radius:8px;padding:1.25rem;margin-top:1rem;display:none;}
+.suggestion-box.show{display:block;}
+.suggestion-box h4{font-size:.82rem;font-weight:500;color:var(--gold);margin-bottom:.75rem;letter-spacing:.05em;text-transform:uppercase;}
+.suggestion-item{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.6rem;font-size:.83rem;color:var(--text-muted);}
+.suggestion-item::before{content:'→';color:var(--gold);font-weight:500;flex-shrink:0;}
+.rx-analysis{background:var(--cream-2);border:1px solid var(--sand);border-radius:8px;padding:1.25rem;margin-top:1rem;}
+.rx-row{display:grid;grid-template-columns:60px 1fr 1fr 1fr 1fr;gap:.5rem;align-items:center;margin-bottom:.5rem;}
+.rx-row.header span{font-size:.7rem;font-weight:500;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;}
+.rx-row input{padding:.4rem .6rem;border:1.5px solid var(--sand);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:.83rem;color:var(--text);background:white;text-align:center;cursor:none;}
+.rx-row input:focus{outline:none;border-color:var(--gold);}
+.rx-row span.eye{font-size:.78rem;font-weight:500;color:var(--brown);}
+.accuracy-bar{margin-top:1rem;background:var(--cream-3);border-radius:6px;padding:.75rem 1rem;}
+.accuracy-label{font-size:.75rem;color:var(--text-muted);margin-bottom:.4rem;}
+.acc-track{background:var(--sand);border-radius:10px;height:10px;overflow:hidden;}
+.acc-fill{height:100%;background:linear-gradient(to right,var(--gold-light),var(--gold));border-radius:10px;transition:width 1s ease;}
+.accuracy-pct{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);margin-top:.25rem;}
+.report-preview{background:white;border:1.5px solid var(--gold-border);border-radius:8px;padding:1.5rem;margin-top:1rem;}
+.report-preview h4{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--brown);letter-spacing:.04em;margin-bottom:1rem;}
+.report-row{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--cream-3);font-size:.82rem;}
+.report-row:last-child{border-bottom:none;}
+.report-row .lbl{color:var(--text-muted);}
+.report-row .val{font-weight:500;color:var(--brown);}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  .hero{padding:0 1.5rem;}
+  .hero-content,.why-grid{grid-template-columns:1fr;gap:3rem;}
+  .hero-visual{height:320px;}
+  .sport-ring{width:240px;height:240px;}
+  .sb-1{transform:translate(-50%,-50%) translate(0,-110px);}
+  .sb-2{transform:translate(-50%,-50%) translate(103px,-30px);}
+  .sb-3{transform:translate(-50%,-50%) translate(63px,93px);}
+  .sb-4{transform:translate(-50%,-50%) translate(-100px,58px);}
+  .services-grid,.testimonials-grid,.footer-grid,.why-stat-cards,.symptom-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .phoropter-section{padding:3rem 1.5rem;}
+  .phoropter-img{height:280px;}
+  .phoropter-badge-left,.phoropter-badge-right{top:1rem;}
+  .phoropter-badge-left{left:1rem;}
+  .phoropter-badge-right{right:1rem;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- ========= NAV ========= -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg class="logo-mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="25" fill="#FDF6E8" stroke="#C8860A" stroke-width="1.5"/>
+      <g stroke="#5C3D11" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="13" r="3" fill="#C8860A" stroke="#C8860A"/>
+        <line x1="26" y1="16" x2="26" y2="24"/>
+        <line x1="26" y1="18" x2="20" y2="22"/>
+        <line x1="26" y1="18" x2="31" y2="15"/>
+        <line x1="26" y1="24" x2="23" y2="31"/>
+        <line x1="23" y1="31" x2="22" y2="35"/>
+        <line x1="26" y1="24" x2="30" y2="28"/>
+        <line x1="30" y1="28" x2="36" y2="26"/>
+      </g>
+      <circle cx="38" cy="24" r="3.5" fill="#C8860A" stroke="#5C3D11" stroke-width="1"/>
+      <path d="M36 22.5 L38 21 L40 22.5 L39.5 25 L36.5 25 Z" fill="#5C3D11" opacity="0.4"/>
+      <g transform="translate(4,4)">
+        <ellipse cx="6" cy="6" rx="4.5" ry="5.5" stroke="#C8860A" stroke-width="1.2" fill="none"/>
+        <line x1="6" y1="1" x2="6" y2="11" stroke="#C8860A" stroke-width="0.7" opacity="0.6"/>
+        <line x1="1.5" y1="6" x2="10.5" y2="6" stroke="#C8860A" stroke-width="0.7" opacity="0.6"/>
+        <line x1="8.5" y1="10.5" x2="11" y2="14" stroke="#5C3D11" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(3,34)">
+        <line x1="2" y1="2" x2="10" y2="12" stroke="#5C3D11" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="10.5" cy="13" rx="2" ry="1" fill="#C8860A" stroke="#5C3D11" stroke-width="0.8"/>
+        <circle cx="2" cy="1.5" r="1.5" fill="#E0D5C0" stroke="#5C3D11" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(34,34)">
+        <rect x="1" y="1" width="5" height="11" rx="1" fill="#F5E8C8" stroke="#5C3D11" stroke-width="1"/>
+        <rect x="3" y="12" width="1.5" height="4" fill="#5C3D11"/>
+        <circle cx="12" cy="5" r="3" fill="#C0392B" stroke="#5C3D11" stroke-width="0.8"/>
+        <path d="M9.5 4 Q12 2.5 14.5 4" stroke="white" stroke-width="0.6" fill="none"/>
+      </g>
+    </svg>
+    <div class="logo-text-wrap">
+      <span class="logo-text">Sports<span>gen</span>care</span>
+      <span class="logo-tagline">Elite Sports Vision</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why It Matters</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ========= HERO ========= -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-sun"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Sports Vision Specialists</div>
+      <h1 class="hero-title">
+        See the<br>
+        <span class="highlight">Game</span><br>
+        <span class="differently">Differently.</span>
+      </h1>
+      <p class="hero-desc">Sportsgencare delivers elite sports vision care engineered for athletes who demand peak performance — from the cricket crease to the tennis court, golf course and football field.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openBooking()">Book Assessment →</button>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="sport-ring">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="sport-center">
+          <svg viewBox="0 0 80 80" fill="none">
+            <ellipse cx="40" cy="40" rx="32" ry="20" stroke="#C8860A" stroke-width="2"/>
+            <circle cx="40" cy="40" r="11" fill="rgba(200,134,10,0.12)"/>
+            <circle cx="40" cy="40" r="9" stroke="#C8860A" stroke-width="2"/>
+            <circle cx="40" cy="40" r="4" fill="#C8860A"/>
+            <circle cx="44" cy="36" r="3" fill="white" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="sport-badge sb-1"><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#C8860A" stroke-width="1.5" fill="rgba(200,134,10,0.08)"/><polygon points="15,9 17,13 21,13 18,16 19,20 15,17.5 11,20 12,16 9,13 13,13" fill="#C8860A"/></svg><span class="sport-label">Football</span></div>
+        <div class="sport-badge sb-2"><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="10" stroke="#C8860A" stroke-width="1.5" fill="rgba(200,134,10,0.08)"/><path d="M7 15 Q15 8 23 15" stroke="#C8860A" stroke-width="1.5" fill="none"/><path d="M7 15 Q15 22 23 15" stroke="#C8860A" stroke-width="1.5" fill="none"/></svg><span class="sport-label">Tennis</span></div>
+        <div class="sport-badge sb-3"><svg viewBox="0 0 30 30" fill="none"><line x1="15" y1="4" x2="15" y2="22" stroke="#5C3D11" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="15" cy="23.5" rx="5.5" ry="2" stroke="#C8860A" stroke-width="1.5" fill="rgba(200,134,10,0.1)"/><circle cx="22" cy="8" r="3" fill="#E0D5C0" stroke="#C8860A" stroke-width="1.2"/></svg><span class="sport-label">Golf</span></div>
+        <div class="sport-badge sb-4"><svg viewBox="0 0 30 30" fill="none"><rect x="11" y="4" width="6" height="16" rx="1.5" fill="#F5E8C8" stroke="#5C3D11" stroke-width="1.3"/><rect x="13" y="20" width="2.5" height="6" fill="#5C3D11"/><circle cx="22" cy="10" r="4" fill="#C0392B" stroke="#5C3D11" stroke-width="1"/><path d="M19 9 Q22 7 25 9" stroke="white" stroke-width="0.8" fill="none"/></svg><span class="sport-label">Cricket</span></div>
+      </div>
+      <div class="stat-pill sp-1"><div><div class="n">20/10</div><div class="l">Vision<br>Acuity</div></div></div>
+      <div class="stat-pill sp-2"><div><div class="n">500+</div><div class="l">Athletes<br>Helped</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PHOROPTER SECTION ========= -->
+<div class="phoropter-section">
+  <div class="container">
+    <div class="section-label">Clinical Precision</div>
+    <h2 class="section-title">The Science Behind<br>Sports Vision</h2>
+    <p style="color:var(--text-muted);font-size:.9rem;font-weight:300;max-width:500px;line-height:1.7;margin-bottom:2.5rem;">Our clinicians use gold-standard optometric equipment — including the phoropter — to precisely measure and optimise every visual parameter that matters in your sport.</p>
+  </div>
+  <div class="phoropter-wrap" style="max-width:1200px;margin:0 auto;padding:0 3rem 2rem;">
+    <div class="phoropter-img-container">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Phoropter.jpg/1280px-Phoropter.jpg"
+        alt="Phoropter — clinical refraction instrument used in sports vision assessment"
+        class="phoropter-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.background='linear-gradient(135deg,#3D2000,#5C3D11)'"
+      />
+      <div class="phoropter-overlay"></div>
+      <div class="phoropter-badge phoropter-badge-left">
+        <div class="pb-num">±0.25D</div>
+        <div class="pb-lbl">Precision<br>Refraction</div>
+      </div>
+      <div class="phoropter-badge phoropter-badge-right">
+        <div class="pb-num">20/10</div>
+        <div class="pb-lbl">Target<br>Acuity</div>
+      </div>
+      <div class="phoropter-caption">Phoropter — Elite Refraction Instrument · Sportsgencare Clinics</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= DOMAIN BANNER ========= -->
+<div class="domain-banner">
+  <div class="domain-url">www.sportsgencare.com.au</div>
+  <div class="domain-sub">Your trusted sports vision clinic · serving athletes everywhere</div>
+</div>
+
+<!-- ========= SERVICES ========= -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Performance Vision Services</h2>
+      <p style="color:var(--text-muted);font-size:.95rem;font-weight:300;max-width:500px;line-height:1.7;">Click any service below to open a detailed interactive consultation tailored to your needs.</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="service-card" onclick="openModal('svc-assessment')">
+        <div class="service-num">01</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg></div>
+        <h3>Sports Vision Assessment</h3>
+        <p>Full clinical evaluation of visual acuity, contrast sensitivity, depth perception, and dynamic visual skills tailored to your sport.</p>
+        <div class="open-hint">Open Assessment Consultation →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('svc-training')">
+        <div class="service-num">02</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Visual Performance Training</h3>
+        <p>Evidence-based vision therapy programs to sharpen reaction time, hand-eye coordination, anticipation, and spatial awareness.</p>
+        <div class="open-hint">Upload Prescription & Train →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('svc-lens')">
+        <div class="service-num">03</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Sports Contact Lens Fitting</h3>
+        <p>Specialist fitting of performance contact lenses optimised for your sport environment, glare conditions, and UV protection needs.</p>
+        <div class="open-hint">Fill Lens History Form →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('svc-reaction')">
+        <div class="service-num">04</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Reaction Time Analysis</h3>
+        <p>Objective measurement and training of visual reaction time using digital testing systems used in elite sport settings.</p>
+        <div class="open-hint">Start Analysis →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('svc-concussion')">
+        <div class="service-num">05</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Concussion Vision Rehab</h3>
+        <p>Post-concussion vision rehabilitation addressing visual processing deficits and safe return-to-sport protocols.</p>
+        <div class="open-hint">Start Rehab Assessment →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('svc-report')">
+        <div class="service-num">06</div>
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>Conclusion & Rehab Report</h3>
+        <p>Full compiled report drawing from all your assessments — a personalised rehab and performance vision plan in one document.</p>
+        <div class="open-hint">Generate My Report →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========= WHY SPORTS VISION MATTERS ========= -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 1rem;">
+      <div class="section-label" style="justify-content:center;">The Science</div>
+      <h2 class="section-title" style="font-size:clamp(2.5rem,4vw,4rem);">Why Sports Vision Matters</h2>
+      <p style="color:var(--text-muted);font-size:.95rem;font-weight:300;line-height:1.75;margin-top:.5rem;">Vision is the primary sense athletes rely on. Optimising it is not optional — it is the single highest-leverage intervention in sports performance.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div>
+        <div class="why-stat-cards">
+          <div class="why-stat"><div class="big">80%</div><div class="lbl">of athletic decisions are vision-driven</div></div>
+          <div class="why-stat"><div class="big">250ms</div><div class="lbl">average visual reaction time — trainable</div></div>
+          <div class="why-stat"><div class="big">3×</div><div class="lbl">faster depth perception in trained athletes</div></div>
+          <div class="why-stat"><div class="big">40%</div><div class="lbl">performance gain with targeted vision training</div></div>
+        </div>
+        <ul class="why-points">
+          <li><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><h4>Contrast Sensitivity Dictates Ball Tracking</h4><p>Athletes with poor contrast sensitivity miss moving objects in low-light or busy visual environments — a correctable deficit.</p></div></li>
+          <li><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><h4>Peripheral Vision Separates Elite from Average</h4><p>Studies show elite athletes have measurably wider, faster peripheral visual fields — and this can be developed through targeted training.</p></div></li>
+          <li><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><h4>Vergence & Accommodation Drive Precision</h4><p>Deficits in convergence and focussing speed directly impair catching, striking, and aiming accuracy in all sports.</p></div></li>
+          <li><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><h4>Visual Fatigue Is the Silent Performance Killer</h4><p>Uncorrected or poorly corrected vision leads to faster visual fatigue, reducing decision-making speed in the critical final stages of competition.</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="why-right-card">
+          <h3>Visual Demand by Sport</h3>
+          <div class="why-sport-row"><span class="sport-name">Cricket</span><div class="bar-wrap"><div class="bar" style="width:98%"></div></div><span class="pct">98%</span></div>
+          <div class="why-sport-row"><span class="sport-name">Tennis</span><div class="bar-wrap"><div class="bar" style="width:95%"></div></div><span class="pct">95%</span></div>
+          <div class="why-sport-row"><span class="sport-name">Football</span><div class="bar-wrap"><div class="bar" style="width:90%"></div></div><span class="pct">90%</span></div>
+          <div class="why-sport-row"><span class="sport-name">Golf</span><div class="bar-wrap"><div class="bar" style="width:85%"></div></div><span class="pct">85%</span></div>
+          <div class="why-sport-row"><span class="sport-name">Swimming</span><div class="bar-wrap"><div class="bar" style="width:72%"></div></div><span class="pct">72%</span></div>
+          <div class="why-sport-row"><span class="sport-name">Athletics</span><div class="bar-wrap"><div class="bar" style="width:65%"></div></div><span class="pct">65%</span></div>
+        </div>
+        <div style="background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:8px;padding:1.25rem;margin-top:1rem;">
+          <p style="font-size:.82rem;color:var(--brown);line-height:1.7;font-weight:400;"><strong style="color:var(--gold);">Did you know?</strong> A 2019 study in the British Journal of Sports Medicine found that athletes who received sport-specific visual training improved their performance metrics by an average of <strong>37%</strong> within just 6 weeks of structured training. Vision is trainable — and the gains are measurable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= REGISTER ========= -->
+<section class="register-section" id="register">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center;">Join Sportsgencare</div>
+    <h2>Register Now for the Best<br>& Genuine Consultation</h2>
+    <p>Fill in a quick profile and get matched with a personalised sports vision plan. No jargon — just clear, evidence-based guidance built around you.</p>
+    <button class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;" onclick="openBooking()">Register & Get Started →</button>
+  </div>
+</section>
+
+<!-- ========= TESTIMONIALS ========= -->
+<section id="testimonials" style="background:white;padding:6rem 3rem;">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Athlete Stories</div>
+      <h2 class="section-title">Results on the Field</h2>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">The dynamic vision training completely changed how I track the ball in the field. My catching accuracy improved within the first month of the program — something I've never experienced in 8 years of playing.</p><div class="testi-author"><div class="testi-avatar">JM</div><div><div class="testi-name">Jordan M.</div><div class="testi-role">Semi-pro cricketer · Victoria</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">After my concussion I struggled to read play formations fast enough. The rehab program at Sportsgencare got me back on the pitch feeling fully sharp — within timeline, no guesswork.</p><div class="testi-author"><div class="testi-avatar">RL</div><div><div class="testi-name">Riley L.</div><div class="testi-role">State-level footballer · NSW</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">I didn't realise how much my vision was limiting my serve game until the assessment. The contact lens recommendation and training protocol have genuinely added 10–15% to my shot accuracy.</p><div class="testi-author"><div class="testi-avatar">AP</div><div><div class="testi-name">Anika P.</div><div class="testi-role">Competitive tennis player · QLD</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">As a golfer, precise depth perception is everything. The visual assessment revealed a subtle convergence issue I had no idea about. After 4 weeks of training my putting consistency is unrecognisable.</p><div class="testi-author"><div class="testi-avatar">DK</div><div><div class="testi-name">Dev K.</div><div class="testi-role">Amateur golfer · SA</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">My optometrist prescribed glasses but never told me about sports vision. Sportsgencare not only validated my prescription but gave me sport-specific training that no general optom had ever offered.</p><div class="testi-author"><div class="testi-avatar">SM</div><div><div class="testi-name">Sakura M.</div><div class="testi-role">Club swimmer · WA</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">Reaction time analysis was a revelation. I was tested, given baseline data, and tracked across 8 weeks. The improvement chart alone was motivation to keep training. Highly recommend for any serious athlete.</p><div class="testi-author"><div class="testi-avatar">TC</div><div><div class="testi-name">Tom C.</div><div class="testi-role">Sprinter & basketball player · ACT</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CTA ========= -->
+<section class="cta-section" id="contact">
+  <div class="container reveal">
+    <div class="section-label" style="justify-content:center;color:rgba(255,255,255,0.45);margin-bottom:1.5rem;"><span style="background:rgba(255,255,255,0.2);width:20px;height:2px;display:inline-block;margin-right:8px;"></span>Get Started</div>
+    <h2>Ready to See<br><span class="gold">Your Best Game?</span></h2>
+    <p style="color:rgba(255,255,255,.6);font-size:.95rem;font-weight:300;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;">Book your sports vision assessment today. Available in-clinic and at your training facility.</p>
+    <button class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;" onclick="openBooking()">Book an Assessment →</button>
+    <p style="margin-top:2rem;font-size:.78rem;color:rgba(255,255,255,.3);">hello@sportsgencare.com.au &nbsp;·&nbsp; www.sportsgencare.com.au</p>
+  </div>
+</section>
+
+<!-- ========= INITIATIVE ========= -->
+<div class="initiative">
+  <div>An initiative by <strong>Kaustav Sarkar</strong> — 3rd Year Optometry Graduate</div>
+  <div style="margin-top:.55rem;display:flex;align-items:center;justify-content:center;gap:.45rem;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" style="flex-shrink:0;">
+      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/>
+    </svg>
+    <a href="mailto:kaustavwrite19@gmail.com" style="color:rgba(255,255,255,.75);text-decoration:none;font-size:.8rem;letter-spacing:.04em;transition:color .2s;" onmouseover="this.style.color='#F5A623'" onmouseout="this.style.color='rgba(255,255,255,.75)'">kaustavwrite19@gmail.com</a>
+  </div>
+</div>
+
+<!-- ========= FOOTER ========= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">Sports<span>gen</span>care</span>
+      <p>Elite sports vision care for athletes who demand more from their performance and their vision.</p>
+    </div>
+    <div><h5>Services</h5><ul><li><a href="#">Vision Assessment</a></li><li><a href="#">Performance Training</a></li><li><a href="#">Contact Lens Fitting</a></li><li><a href="#">Concussion Rehab</a></li><li><a href="#">Conclusion Report</a></li></ul></div>
+    <div><h5>About</h5><ul><li><a href="#">Our Clinicians</a></li><li><a href="#">SOA Affiliation</a></li><li><a href="#">Research</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h5>Contact</h5><ul><li><a href="#" onclick="openBooking();return false;">Book Online</a></li><li><a href="#">hello@sportsgencare.com.au</a></li><li><a href="#">Clinic Locations</a></li><li><a href="#">Telehealth</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Sportsgencare. All rights reserved.</p>
+    <div class="footer-domain">www.sportsgencare.com.au</div>
+  </div>
+</footer>
+
+
+<!-- ===================================================
+     BOOKING MODAL
+     =================================================== -->
+<div class="modal-overlay" id="modal-booking">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Book Your Assessment</h2>
+      <p>Tell us about yourself so we can personalise your sports vision consultation.</p>
+      <button class="modal-close" onclick="closeModal('modal-booking')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-indicator">
+        <div class="step-dot active" id="bd-0"></div>
+        <div class="step-dot" id="bd-1"></div>
+        <div class="step-dot" id="bd-2"></div>
+        <div class="step-dot" id="bd-3"></div>
+      </div>
+
+      <div class="form-step active" id="bs-0">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--brown);letter-spacing:.04em;margin-bottom:1.25rem;">Personal Details</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="b-name" placeholder="e.g. Alex Johnson"/></div>
+          <div class="form-group"><label>Age</label><input type="number" id="b-age" placeholder="e.g. 24" min="5" max="80"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Gender</label>
+            <select id="b-gender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="b-email" placeholder="your@email.com"/></div>
+        </div>
+        <div class="form-nav"><span></span><button class="btn-form-next" onclick="bookingNext(0)">Next →</button></div>
+      </div>
+
+      <div class="form-step" id="bs-1">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--brown);letter-spacing:.04em;margin-bottom:.5rem;">Your Sports</h3>
+        <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1rem;">Select all sports you participate in. We'll tailor your consultation accordingly.</p>
+        <div class="sport-chips" id="sport-chip-container">
+          <div class="sport-chip" onclick="toggleChip(this)">Cricket</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Football (Soccer)</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Tennis</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Golf</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Swimming</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Basketball</div>
+          <div class="sport-chip" onclick="toggleChip(this)">AFL</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Rugby</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Badminton</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Athletics / Running</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Baseball / Softball</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Cycling</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Shooting Sports</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Martial Arts</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Squash</div>
+          <div class="sport-chip" onclick="toggleChip(this)">Other</div>
+        </div>
+        <div id="sport-dynamic" style="margin-top:1.25rem;"></div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="bookingBack(1)">← Back</button>
+          <button class="btn-form-next" onclick="bookingNext(1)">Next →</button>
+        </div>
+      </div>
+
+      <div class="form-step" id="bs-2">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--brown);letter-spacing:.04em;margin-bottom:1.25rem;">Vision History</h3>
+        <div class="form-group"><label>Do you currently wear glasses or contact lenses?</label>
+          <select id="b-correction"><option value="">Select…</option><option>Yes — glasses</option><option>Yes — contact lenses</option><option>Both</option><option>No correction</option></select>
+        </div>
+        <div class="form-group"><label>Have you had a recent eye test? (within 2 years)</label>
+          <select id="b-eyetest"><option value="">Select…</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+        </div>
+        <div class="form-group"><label>Any known eye conditions?</label>
+          <input type="text" placeholder="e.g. myopia, astigmatism, amblyopia, or none"/>
+        </div>
+        <div class="form-group"><label>Preferred appointment type</label>
+          <select><option>In-clinic</option><option>At training facility</option><option>Telehealth review</option></select>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="bookingBack(2)">← Back</button>
+          <button class="btn-form-next" onclick="bookingNext(2)">Next →</button>
+        </div>
+      </div>
+
+      <div class="form-step" id="bs-3">
+        <div style="text-align:center;padding:1.5rem 0;">
+          <div style="width:64px;height:64px;background:var(--gold-dim);border:2px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:1.8rem;">✓</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--brown);letter-spacing:.04em;margin-bottom:.5rem;">You're Registered!</h3>
+          <p style="color:var(--text-muted);font-size:.9rem;line-height:1.7;max-width:380px;margin:0 auto 1.5rem;">Thank you for registering with Sportsgencare. A personalised consultation summary will be sent to your email within 24 hours.</p>
+          <div style="background:var(--cream-2);border:1px solid var(--gold-border);border-radius:8px;padding:1rem;text-align:left;max-width:380px;margin:0 auto;">
+            <div style="font-size:.75rem;color:var(--gold);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;">Your Summary</div>
+            <div id="booking-summary" style="font-size:.84rem;color:var(--text-muted);line-height:1.8;"></div>
+          </div>
+          <button class="btn-form-next" style="margin-top:1.5rem;" onclick="closeModal('modal-booking')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================
+     SERVICE MODAL: Sports Vision Assessment
+     =================================================== -->
+<div class="modal-overlay" id="svc-assessment">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header">
+      <h2>Sports Vision Assessment</h2>
+      <p>Tell us the visual problems you're experiencing as an athlete — we'll provide immediate clinical suggestions.</p>
+      <button class="modal-close" onclick="closeModal('svc-assessment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="svc-section">
+        <h3>Select Symptoms You're Experiencing</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;">Choose all that apply during sport or general daily activities.</p>
+        <div class="symptom-grid">
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Blurred distant vision</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Difficulty tracking fast balls</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Poor depth perception</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Eye strain after play</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Headaches during sport</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Double vision</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Slow reaction to moving objects</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Glare sensitivity</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Peripheral vision loss</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Poor contrast in low light</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Difficulty judging distances</div>
+          <div class="symptom-chip" onclick="toggleSymptom(this,'assessment')">Eye fatigue late in game</div>
+        </div>
+        <div class="suggestion-box" id="suggestion-assessment">
+          <h4>Immediate Clinical Suggestions</h4>
+          <div id="suggestion-assessment-content"></div>
+        </div>
+      </div>
+      <div class="svc-section">
+        <h3>Your Sport & Playing Level</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Primary Sport</label>
+            <select><option>Cricket</option><option>Football</option><option>Tennis</option><option>Golf</option><option>Swimming</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Playing Level</label>
+            <select><option>Recreational</option><option>Club / Amateur</option><option>State / Representative</option><option>Professional / Elite</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>How many years have you been playing?</label>
+          <input type="number" placeholder="e.g. 5" min="0" max="40"/>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:1rem;">
+        <button class="btn-form-next" onclick="closeModal('svc-assessment');openBooking()">Proceed to Full Assessment →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================
+     SERVICE MODAL: Visual Performance Training
+     =================================================== -->
+<div class="modal-overlay" id="svc-training">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header">
+      <h2>Visual Performance Training</h2>
+      <p>Already diagnosed? Upload your prescription details and get personalised training recommendations.</p>
+      <button class="modal-close" onclick="closeModal('svc-training')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="svc-section">
+        <h3>Have You Been Seen by an Optometrist?</h3>
+        <div class="form-group">
+          <label>Do you have a current spectacle or contact lens prescription?</label>
+          <select id="has-rx" onchange="toggleRx(this.value)">
+            <option value="">Select…</option>
+            <option value="yes">Yes — I have a prescription</option>
+            <option value="no">No — I have not been prescribed</option>
+          </select>
+        </div>
+        <div id="rx-entry" style="display:none;">
+          <div class="rx-analysis">
+            <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:1rem;">Enter your prescription values. You'll find these on your spectacles Rx or contact lens box.</p>
+            <div class="rx-row header"><span></span><span>Sphere (SPH)</span><span>Cylinder (CYL)</span><span>Axis</span><span>Add</span></div>
+            <div class="rx-row"><span class="eye">Right (OD)</span><input type="text" id="rx-od-sph" placeholder="-2.00"/><input type="text" id="rx-od-cyl" placeholder="-0.75"/><input type="text" id="rx-od-axis" placeholder="180"/><input type="text" id="rx-od-add" placeholder="—"/></div>
+            <div class="rx-row"><span class="eye">Left (OS)</span><input type="text" id="rx-os-sph" placeholder="-1.75"/><input type="text" id="rx-os-cyl" placeholder="-0.50"/><input type="text" id="rx-os-axis" placeholder="175"/><input type="text" id="rx-os-add" placeholder="—"/></div>
+            <button class="btn-form-next" style="margin-top:1rem;width:100%;" onclick="analyseRx()">Analyse Prescription Accuracy →</button>
+            <div id="rx-accuracy" style="display:none;margin-top:1rem;">
+              <div class="accuracy-bar">
+                <div class="accuracy-label">Estimated Prescription Adequacy for Sport</div>
+                <div class="acc-track"><div class="acc-fill" id="acc-bar" style="width:0%"></div></div>
+                <div class="accuracy-pct" id="acc-pct">—</div>
+              </div>
+              <div id="rx-feedback" style="margin-top:.75rem;font-size:.83rem;color:var(--text-muted);line-height:1.7;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-section">
+        <h3>Visual Training Goals</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;">Select the visual skills you want to improve through training:</p>
+        <div class="symptom-grid">
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Reaction time</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Ball tracking</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Peripheral awareness</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Depth perception</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Eye-hand coordination</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Contrast sensitivity</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Focus switching</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Visual endurance</div>
+          <div class="symptom-chip" onclick="this.classList.toggle('sel')">Saccadic movement</div>
+        </div>
+        <div style="margin-top:1rem;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:8px;padding:1rem;font-size:.83rem;color:var(--brown);line-height:1.7;">
+          <strong>Note:</strong> A personalised 6–8 week vision training protocol will be designed based on your prescription results, sport, and selected goals by our clinical team.
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn-form-next" onclick="closeModal('svc-training');openBooking()">Book Training Session →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================
+     SERVICE MODAL: Contact Lens Fitting
+     =================================================== -->
+<div class="modal-overlay" id="svc-lens">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header">
+      <h2>Sports Contact Lens Fitting</h2>
+      <p>Tell us about your contact lens history so we can recommend the best sport-specific option for you.</p>
+      <button class="modal-close" onclick="closeModal('svc-lens')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="svc-section">
+        <h3>Current Lens Usage</h3>
+        <div class="form-group"><label>Do you currently wear contact lenses?</label>
+          <select id="lens-current" onchange="toggleLensHistory(this.value)">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No — never worn</option>
+            <option value="stopped">I've worn them but stopped</option>
+          </select>
+        </div>
+        <div id="lens-history-section" style="display:none;">
+          <div class="form-row">
+            <div class="form-group"><label>Type of Lenses</label>
+              <select><option>Daily disposable soft</option><option>Monthly soft</option><option>Extended wear</option><option>Toric (for astigmatism)</option><option>Multifocal</option><option>Rigid gas permeable (RGP)</option><option>Scleral</option></select>
+            </div>
+            <div class="form-group"><label>How long have you been wearing them?</label>
+              <select><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>More than 10 years</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Brand / Material (if known)</label><input type="text" placeholder="e.g. Acuvue Oasys, Biofinity, Dailies Total 1"/></div>
+          <div class="form-group"><label>Any issues with current lenses?</label>
+            <div class="sport-chips" style="margin-top:.4rem;">
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Dryness</div>
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Discomfort by end of day</div>
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Lens movement during sport</div>
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Reduced vision during play</div>
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Allergies / redness</div>
+              <div class="sport-chip" onclick="this.classList.toggle('selected')">Lens loss during activity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-section">
+        <h3>Sports You Wear Lenses In</h3>
+        <div class="sport-chips">
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Cricket</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Football</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Tennis</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Golf</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Swimming</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Cycling</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Martial Arts</div>
+          <div class="sport-chip" onclick="this.classList.toggle('selected')">Other</div>
+        </div>
+        <div class="form-group" style="margin-top:1.25rem;"><label>Environment concerns</label>
+          <div class="sport-chips" style="margin-top:.4rem;">
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Bright sunlight / UV</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Dusty / outdoor fields</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Indoor artificial lighting</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Wind exposure</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Water immersion</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn-form-next" onclick="closeModal('svc-lens');openBooking()">Book Lens Fitting →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================
+     SERVICE MODAL: Conclusion & Rehab Report
+     =================================================== -->
+<div class="modal-overlay" id="svc-report">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header">
+      <h2>Conclusion & Rehab Report</h2>
+      <p>All your assessment data compiled into one personalised sports vision report.</p>
+      <button class="modal-close" onclick="closeModal('svc-report')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="svc-section">
+        <h3>How This Report Works</h3>
+        <p style="font-size:.87rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.25rem;">After completing the Sports Vision Assessment, Visual Training intake, and Contact Lens History, our system compiles all responses into one structured clinical report — reviewed and annotated by our sports optometrist. Here's a preview of the report format:</p>
+        <div class="report-preview">
+          <h4>Sportsgencare Clinical Report</h4>
+          <div class="report-row"><span class="lbl">Athlete Name</span><span class="val">— complete booking to fill</span></div>
+          <div class="report-row"><span class="lbl">Primary Sport</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Playing Level</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Key Visual Symptoms</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Current Correction</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Prescription Accuracy Score</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Recommended Training Goals</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Contact Lens Type Recommended</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Rehab Protocol</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Return-to-Sport Timeline</span><span class="val">—</span></div>
+          <div class="report-row"><span class="lbl">Next Review</span><span class="val">—</span></div>
+        </div>
+      </div>
+      <div class="svc-section">
+        <h3>Rehab Principles We Apply</h3>
+        <ul style="list-style:none;padding:0;">
+          <li style="display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--cream-3);font-size:.84rem;color:var(--text-muted);">
+            <span style="color:var(--gold);font-weight:600;flex-shrink:0;">01</span> Vision training progressions based on neuroplasticity principles — frequency, specificity, and overload.
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--cream-3);font-size:.84rem;color:var(--text-muted);">
+            <span style="color:var(--gold);font-weight:600;flex-shrink:0;">02</span> Optical correction verification — checking if current glasses/lenses are sport-adequate.
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--cream-3);font-size:.84rem;color:var(--text-muted);">
+            <span style="color:var(--gold);font-weight:600;flex-shrink:0;">03</span> Binocular vision assessment — vergence, fusion, and stereopsis targeted where deficient.
+          </li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;font-size:.84rem;color:var(--text-muted);">
+            <span style="color:var(--gold);font-weight:600;flex-shrink:0;">04</span> Safe return-to-sport criteria — objective visual milestones before full competition clearance.
+          </li>
+        </ul>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn-form-next" onclick="closeModal('svc-report');openBooking()">Complete All Sections & Generate Report →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="svc-reaction">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header"><h2>Reaction Time Analysis</h2><p>We'll baseline your visual reaction time and create a progressive training protocol.</p><button class="modal-close" onclick="closeModal('svc-reaction')">✕</button></div>
+    <div class="modal-body">
+      <div class="svc-section"><h3>About You</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Primary Sport</label><select><option>Cricket</option><option>Football</option><option>Tennis</option><option>Golf</option><option>Other</option></select></div>
+          <div class="form-group"><label>Competitive Level</label><select><option>Recreational</option><option>Club</option><option>State / National</option><option>Professional</option></select></div>
+        </div>
+        <div class="form-group"><label>Have you done reaction time testing before?</label>
+          <select><option>No — first time</option><option>Yes — informally</option><option>Yes — formal clinical test</option></select>
+        </div>
+        <div class="form-group"><label>What aspect concerns you most?</label>
+          <div class="sport-chips" style="margin-top:.4rem;">
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Slow response to fast balls</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Late starts / reactions</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Poor anticipation</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Decision-making speed</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right;"><button class="btn-form-next" onclick="closeModal('svc-reaction');openBooking()">Book Analysis Session →</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="svc-concussion">
+  <div class="modal-box svc-modal-box">
+    <div class="modal-header"><h2>Concussion Vision Rehab</h2><p>A structured post-concussion visual recovery assessment for safe return to sport.</p><button class="modal-close" onclick="closeModal('svc-concussion')">✕</button></div>
+    <div class="modal-body">
+      <div class="svc-section"><h3>Concussion History</h3>
+        <div class="form-group"><label>When did the concussion occur?</label><input type="text" placeholder="e.g. 3 weeks ago / December 2025"/></div>
+        <div class="form-group"><label>Have you been medically cleared for visual rehab?</label>
+          <select><option>Yes — cleared by GP/neurologist</option><option>Not yet — need referral</option><option>Unsure</option></select>
+        </div>
+        <div class="form-group"><label>Current visual symptoms post-concussion</label>
+          <div class="sport-chips" style="margin-top:.4rem;">
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Blurred vision</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Light sensitivity</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Headaches on reading</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Double vision</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Balance issues</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Difficulty concentrating</div>
+            <div class="sport-chip" onclick="this.classList.toggle('selected')">Eye tracking difficulty</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right;"><button class="btn-form-next" onclick="closeModal('svc-concussion');openBooking()">Start Rehab Assessment →</button></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// Cursor
+const cursor=document.getElementById('cursor'),ring=document.getElementById('ring');
+let rx=0,ry=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;cursor.style.left=cx-5+'px';cursor.style.top=cy-5+'px';});
+function animRing(){rx+=(cx-rx-17)*.12;ry+=(cy-ry-17)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}animRing();
+document.querySelectorAll('a,button,.service-card,.sport-chip,.symptom-chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='scale(1.6)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// Reveal
+const revEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+revEls.forEach(el=>obs.observe(el));
+
+// Modal open/close
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function openBooking(){openModal('modal-booking');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);});});
+
+// Booking steps
+let bStep=0;
+function bookingNext(step){
+  document.getElementById('bs-'+step).classList.remove('active');
+  document.getElementById('bd-'+step).classList.replace('active','done');
+  const next=step+1;
+  if(next===3){buildSummary();}
+  document.getElementById('bs-'+next).classList.add('active');
+  document.getElementById('bd-'+next).classList.add('active');
+  bStep=next;
+}
+function bookingBack(step){
+  document.getElementById('bs-'+step).classList.remove('active');
+  document.getElementById('bd-'+step).classList.remove('active');
+  const prev=step-1;
+  document.getElementById('bs-'+prev).classList.add('active');
+  document.getElementById('bd-'+prev).classList.replace('done','active');
+  bStep=prev;
+}
+function buildSummary(){
+  const name=document.getElementById('b-name').value||'—';
+  const age=document.getElementById('b-age').value||'—';
+  const gender=document.getElementById('b-gender').value||'—';
+  const email=document.getElementById('b-email').value||'—';
+  const chips=[...document.querySelectorAll('#sport-chip-container .sport-chip.selected')].map(c=>c.textContent).join(', ')||'—';
+  document.getElementById('booking-summary').innerHTML=`<b>Name:</b> ${name}<br><b>Age:</b> ${age} &nbsp; <b>Gender:</b> ${gender}<br><b>Email:</b> ${email}<br><b>Sports:</b> ${chips}`;
+}
+function toggleChip(el){
+  el.classList.toggle('selected');
+  buildSportDynamic();
+}
+function buildSportDynamic(){
+  const selected=[...document.querySelectorAll('#sport-chip-container .sport-chip.selected')].map(c=>c.textContent);
+  const container=document.getElementById('sport-dynamic');
+  if(!selected.length){container.innerHTML='';return;}
+  const sportQuestions={
+    'Cricket':'How many hours per week do you play/train? | Do you play in bright outdoor conditions?',
+    'Football (Soccer)':'Do you play as goalkeeper or outfield? | Any issues tracking aerial balls?',
+    'Tennis':'Indoor or outdoor courts primarily? | Serve or return vision concern?',
+    'Golf':'Any difficulty with distance judgment on the course? | Which lighting conditions cause issues?',
+    'Swimming':'Do you wear goggles with prescription? | Any lane navigation difficulty?',
+    'Basketball':'Any difficulty with court-wide vision? | Shooting accuracy concerns?'
+  };
+  let html='<div class="dynamic-fields"><h4>Sport-Specific Questions</h4>';
+  selected.forEach(s=>{
+    const qs=(sportQuestions[s]||'Describe any sport-specific visual concerns').split('|');
+    html+=`<p style="font-size:.78rem;font-weight:500;color:var(--brown);margin:.75rem 0 .4rem;">${s}</p>`;
+    qs.forEach(q=>{html+=`<div class="checkbox-row"><input type="checkbox" id="sq-${Math.random()}"><label>${q.trim()}</label></div>`;});
+  });
+  html+='</div>';
+  container.innerHTML=html;
+}
+
+// Symptom chips + suggestions
+const suggestionMap={
+  'Blurred distant vision':'Likely myopia (short-sightedness). Recommend full distance refraction. Consider sport-specific single-vision prescription or distance contact lenses.',
+  'Difficulty tracking fast balls':'Could indicate saccadic dysfunction or vergence insufficiency. Recommend pursuit and saccadic eye movement assessment.',
+  'Poor depth perception':'Suggests stereopsis deficiency — possibly anisometropia or suppression. Binocular vision evaluation recommended.',
+  'Eye strain after play':'Likely accommodative or vergence fatigue. Assess near point of convergence and accommodative amplitude.',
+  'Headaches during sport':'Often linked to uncorrected refractive error, vergence stress, or fixation disparity. Full binocular vision workup advised.',
+  'Double vision':'Warrants urgent binocular vision assessment. Could indicate decompensating heterophoria or paralytic squint.',
+  'Slow reaction to moving objects':'Could be visual processing speed or contrast sensitivity deficit. Dynamic visual acuity testing recommended.',
+  'Glare sensitivity':'Assess photophobia, corneal integrity, pupil responses. Consider tinted sports lenses with appropriate transmission.',
+  'Peripheral vision loss':'Requires visual field testing to rule out retinal or neurological pathology. Refer for dilated fundus exam if suspected.',
+  'Poor contrast in low light':'Suggests contrast sensitivity deficit — assess with CSV-1000 or Pelli-Robson chart. Night sport-specific management needed.',
+  'Difficulty judging distances':'Stereoacuity testing (TNO/Randot) indicated. Assess anisometropia and fixation stability.',
+  'Eye fatigue late in game':'Classic accommodative infacility or decompensated heterophoria under sustained demand. MEM retinoscopy recommended.'
+};
+function toggleSymptom(el,id){
+  el.classList.toggle('sel');
+  const selected=[...document.querySelectorAll(`#svc-${id} .symptom-chip.sel`)].map(c=>c.textContent);
+  const box=document.getElementById(`suggestion-${id}`);
+  const content=document.getElementById(`suggestion-${id}-content`);
+  if(!selected.length){box.classList.remove('show');return;}
+  box.classList.add('show');
+  content.innerHTML=selected.map(s=>`<div class="suggestion-item">${suggestionMap[s]||'Recommend further clinical evaluation for this symptom.'}</div>`).join('');
+}
+
+// RX analysis
+function toggleRx(val){
+  document.getElementById('rx-entry').style.display=val==='yes'?'block':'none';
+}
+function analyseRx(){
+  const sph=parseFloat(document.getElementById('rx-od-sph').value)||0;
+  const cyl=parseFloat(document.getElementById('rx-od-cyl').value)||0;
+  const osSph=parseFloat(document.getElementById('rx-os-sph').value)||0;
+  const aniso=Math.abs(sph-osSph);
+  let score=88,feedback='';
+  if(Math.abs(sph)>4){score-=10;feedback+='High myopia detected — standard soft lenses may not provide optimal sport clarity. Consider centre-distance or aspheric design. ';}
+  if(Math.abs(cyl)>1.5){score-=8;feedback+='Significant astigmatism — toric contact lens or full spectacle correction strongly recommended for accuracy in sport. ';}
+  if(aniso>1){score-=12;feedback+='Anisometropia present — different power in each eye may reduce stereopsis and depth perception during sport. Balanced correction critical. ';}
+  if(score>=85){feedback+='Overall prescription appears sport-adequate. Confirm with dynamic visual acuity testing in your sport environment.';}
+  else if(score>=70){feedback+='Prescription provides partial correction. A sports-specific lens review is recommended to optimise on-field performance.';}
+  else{feedback+='Significant optical concerns identified. Full clinical assessment strongly advised before competing with current correction.';}
+  document.getElementById('rx-accuracy').style.display='block';
+  setTimeout(()=>{document.getElementById('acc-bar').style.width=score+'%';},100);
+  document.getElementById('acc-pct').textContent=score+'% Adequacy';
+  document.getElementById('rx-feedback').textContent=feedback;
+}
+
+// Contact lens history toggle
+function toggleLensHistory(val){
+  document.getElementById('lens-history-section').style.display=(val==='yes'||val==='stopped')?'block':'none';
+}
+</script>
+</body>
+</html>
